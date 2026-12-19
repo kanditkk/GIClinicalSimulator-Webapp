@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0b" />
+
+    <title>Encounter · GI Clinical Simulator</title>
+
+    <!-- Fonts -->
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/anuphan-thai-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="./css/global.css" />
+    <script type="module" src="./js/focus.js"></script>
+    <link rel="stylesheet" href="./css/attempt.css" />
+  </head>
+
+  <script type="module" src="./js/attempt.js"></script>
+
+  <body>
+    <!-- Global header -->
+    <header class="app-header">
+      <h1 class="app-name">GI Clinical Simulator</h1>
+
+      <button
+        class="menu-button"
+        id="menu-trigger"
+        type="button"
+        popovertarget="case-menu"
+        aria-label="Encounter menu"
+      >
+        <svg class="icon" aria-hidden="true">
+          <use href="./assets/icons.svg#menu"></use>
+        </svg>
+      </button>
+
+      <div class="dropdown case-menu" id="case-menu" popover aria-label="Encounter menu">
+        <button
+          class="dropdown-item"
+          type="button"
+          popovertarget="case-menu"
+          popovertargetaction="hide"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="./assets/icons.svg#arrow-left"></use>
+          </svg>
+          <span id="case-return-label">Return to case</span>
+          <kbd aria-hidden="true">Esc</kbd>
+        </button>
+        <hr />
+        <div id="case-menu-actions">
+          <button class="dropdown-item" type="button" id="case-instructions">
+            <svg class="icon" aria-hidden="true">
+              <use href="./assets/icons.svg#help"></use>
+            </svg>
+            Instructions
+            <svg class="icon dropdown-chevron" aria-hidden="true">
+              <use href="./assets/icons.svg#chevron-right"></use>
+            </svg>
+          </button>
+          <hr id="case-leave-divider" />
+          <button class="dropdown-item" type="button" id="case-leave">
+            <svg class="icon" aria-hidden="true">
+              <use href="./assets/icons.svg#logout"></use>
+            </svg>
+            Leave case
+          </button>
+          <a class="dropdown-item" href="./home.html" id="case-home" hidden>Home</a>
+        </div>
+        <section id="menu-instructions" hidden aria-labelledby="menu-instructions-title">
+          <h2 id="menu-instructions-title" tabindex="-1">Instructions</h2>
+          <p>
+            Complete History, Physical Exam, DDx, Investigations and Diagnosis in order. Confirming
+            a stage locks your entries.
+          </p>
+          <p>
+            Use Clinical Records to review findings and the Notepad for notes. The timer continues
+            while you read.
+          </p>
+        </section>
+        <section id="menu-leave" hidden aria-labelledby="menu-leave-title">
+          <h2 id="menu-leave-title">Leave this case?</h2>
+          <p>This will end the current attempt.</p>
+          <div class="confirm-actions">
+            <button class="btn btn-primary" type="button" id="case-stay">Stay</button>
+            <button class="btn" type="button" id="case-end">Leave case</button>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <!-- Encounter -->
+    <section id="encounter">
+      <!-- Stage bar -->
+      <header class="stage-bar">
+        <div class="case-id">
+          <span>H/N</span>
+          <strong id="patient-hn">0008714</strong>
+        </div>
+
+        <ol class="stage-progress" aria-label="Encounter progress">
+          <li class="stage active" aria-current="step">History</li>
+
+          <li class="stage">Physical Exam</li>
+
+          <li class="stage" data-stage="DDx">Differential Diagnosis</li>
+
+          <li class="stage">Investigations</li>
+
+          <li class="stage">Diagnosis</li>
+        </ol>
+
+        <div class="case-timer">
+          <svg class="icon" aria-hidden="true">
+            <use href="./assets/icons.svg#timer"></use>
+          </svg>
+
+          <span id="timer">——:——</span>
+        </div>
+      </header>
+
+      <!-- Clinical workspace -->
+      <main class="workspace">
+        <div class="workstation-grid">
+          <aside class="workstation-rail patient-rail" aria-label="Patient overview">
+            <section class="panel patient-information-panel">
+              <header class="panel-header">
+                <h2 class="panel-title">Patient Information</h2>
+              </header>
+
+              <div class="panel-body">
+                <div class="patient-identity">
+                  <h3>Mali K.</h3>
+                  <p>Female · 42 years · OPD</p>
+                  <p>H/N 0008714</p>
+                </div>
+
+                <div class="patient-complaint">
+                  <span>Chief complaint</span>
+                  <p>Epigastric pain for 1 day</p>
+                </div>
+
+                <dl class="patient-measurements">
+                  <div>
+                    <dt>Height</dt>
+                    <dd>162 cm</dd>
+                  </div>
+                  <div>
+                    <dt>Weight</dt>
+                    <dd>58 kg</dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+
+            <section class="panel vital-signs-panel">
+              <header class="panel-header">
+                <h2 class="panel-title">Vital Signs</h2>
+              </header>
+
+              <div class="panel-body">
+                <dl class="vital-signs-primary">
+                  <div class="vital-hr">
+                    <dt>HR <span>bpm</span></dt>
+                    <dd>82</dd>
+                  </div>
+                  <div class="vital-spo2">
+                    <dt>SpO₂ <span>%</span></dt>
+                    <dd>99</dd>
+                  </div>
+                  <div>
+                    <dt>RR <span>/min</span></dt>
+                    <dd>16</dd>
+                  </div>
+                </dl>
+
+                <dl class="vital-signs-secondary">
+                  <div>
+                    <dt>BP <span>mmHg</span></dt>
+                    <dd>118/76</dd>
+                  </div>
+                  <div>
+                    <dt>Temp <span>°C</span></dt>
+                    <dd>37.1</dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+          </aside>
+
+          <section class="workstation-main" aria-label="Clinical stage workspace">
+            <section class="panel history-panel">
+              <header class="panel-header">
+                <h2 class="panel-title" id="stage-title" tabindex="-1">History Taking</h2>
+                <span id="history-count" class="panel-meta">0 questions</span>
+                <span id="exam-count" class="panel-meta" hidden>0 examinations</span>
+                <span id="ddx-count" class="panel-meta" hidden>0 of 3</span>
+                <span id="ix-count" class="panel-meta" hidden>0 selected</span>
+              </header>
+
+              <div class="panel-body">
+                <div class="history-log" role="log" aria-label="Patient conversation"></div>
+                <section id="ix-editor" aria-label="Investigation order" hidden>
+                  <p>Results arrive together after you submit the order.</p>
+                  <div class="ix-search">
+                    <label class="sr-only" for="ix-query">Search investigations</label>
+                    <input
+                      class="input"
+                      id="ix-query"
+                      placeholder="Search investigations…"
+                      autocomplete="off"
+                      aria-controls="ix-matches"
+                      role="combobox"
+                      aria-autocomplete="list"
+                      aria-expanded="false"
+                    />
+                  <div id="ix-matches" role="listbox" aria-label="Matching tests" hidden></div>
+                  </div>
+                  <div class="ix-order-heading">
+                    <strong>Order list</strong><span>Sorted by department</span>
+                  </div>
+                  <div id="ix-order"></div>
+                </section>
+                <div id="diagnosis-editor" hidden>
+                  <label for="final-answer">Most likely diagnosis</label>
+                  <input id="final-answer" class="input" autocomplete="off" />
+                </div>
+                <div id="ddx-editor" hidden>
+                  <p>Rank up to three diagnoses, most likely first.</p>
+                  <ol class="ddx-rows">
+                    <li>
+                      <span aria-hidden="true">1</span>
+                      <input
+                        class="input"
+                        aria-label="Diagnosis ranked 1"
+                        placeholder="Most likely diagnosis"
+                        autocomplete="off"
+                      />
+                      <button
+                        type="button"
+                        data-action="up"
+                        aria-label="Move up, diagnosis 1"
+                        disabled
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="./assets/icons.svg#chevron-down"></use>
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-action="down"
+                        aria-label="Move down, diagnosis 1"
+                        disabled
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="./assets/icons.svg#chevron-down"></use>
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-action="remove"
+                        aria-label="Remove, diagnosis 1"
+                        disabled
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="./assets/icons.svg#close"></use>
+                        </svg>
+                      </button>
+                    </li>
+                    <li>
+                      <span aria-hidden="true">2</span>
+                      <input
+                        class="input"
+                        aria-label="Diagnosis ranked 2"
+                        placeholder="Optional diagnosis"
+                        autocomplete="off"
+                      />
+                      <button
+                        type="button"
+                        data-action="up"
+                        aria-label="Move up, diagnosis 2"
+                        disabled
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="./assets/icons.svg#chevron-down"></use>
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-action="down"
+                        aria-label="Move down, diagnosis 2"
+                        disabled
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="./assets/icons.svg#chevron-down"></use>
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-action="remove"
+                        aria-label="Remove, diagnosis 2"
+                        disabled
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="./assets/icons.svg#close"></use>
+                        </svg>
+                      </button>
+                    </li>
+                    <li>
+                      <span aria-hidden="true">3</span>
+                      <input
+                        class="input"
+                        aria-label="Diagnosis ranked 3"
+                        placeholder="Optional diagnosis"
+                        autocomplete="off"
+                      />
+                      <button
+                        type="button"
+                        data-action="up"
+                        aria-label="Move up, diagnosis 3"
+                        disabled
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="./assets/icons.svg#chevron-down"></use>
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-action="down"
+                        aria-label="Move down, diagnosis 3"
+                        disabled
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="./assets/icons.svg#chevron-down"></use>
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-action="remove"
+                        aria-label="Remove, diagnosis 3"
+                        disabled
+                      >
+                        <svg class="icon" aria-hidden="true">
+                          <use href="./assets/icons.svg#close"></use>
+                        </svg>
+                      </button>
+                    </li>
+                  </ol>
+                </div>
+                <ol
+                  class="exam-log"
+                  aria-label="Requested examinations"
+                  aria-live="polite"
+                  hidden
+                ></ol>
+                <template id="exam-entry">
+                  <li class="exam-card">
+                    <h3><span class="exam-number"></span><span class="exam-request"></span></h3>
+                    <h4>Findings</h4>
+                    <p>Examining…</p>
+                  </li>
+                </template>
+              </div>
+              <form class="history-composer input-group">
+                <input
+                  class="input"
+                  id="history-question"
+                  aria-label="Question for the patient"
+                  placeholder="Ask the patient a question…"
+                  autocomplete="off"
+                />
+                <button class="btn btn-primary" type="submit" aria-label="Send question" disabled>
+                  <svg class="icon" aria-hidden="true">
+                    <use href="./assets/icons.svg#send"></use>
+                  </svg>
+                </button>
+              </form>
+              <form class="exam-composer input-group" hidden>
+                <input
+                  class="input"
+                  aria-label="Examination request"
+                  placeholder="Describe an examination…"
+                  autocomplete="off"
+                />
+                <button class="btn btn-primary" type="submit" disabled>Perform</button>
+              </form>
+            </section>
+
+            <div id="stage-actions">
+              <button class="btn btn-primary btn-block" id="stage-next" type="button" disabled>
+                <span>Continue to Physical Exam</span>
+
+                <svg class="icon" aria-hidden="true">
+                  <use href="./assets/icons.svg#arrow-right"></use>
+                </svg>
+              </button>
+
+              <button class="btn" id="stage-jump" type="button" disabled>Proceed to Dx</button>
+            </div>
+
+            <section
+              class="stage-confirm"
+              id="stage-confirm"
+              aria-labelledby="confirm-title"
+              hidden
+            >
+              <div>
+                <h3 id="confirm-title"></h3>
+                <p id="confirm-description"></p>
+              </div>
+              <div class="confirm-actions">
+                <button class="btn" id="stage-cancel" type="button">Cancel</button>
+                <button
+                  class="btn btn-primary"
+                  id="stage-submit"
+                  type="button"
+                  aria-describedby="confirm-description"
+                >
+                  <span>Confirm</span>
+                  <svg class="icon" aria-hidden="true">
+                    <use href="./assets/icons.svg#arrow-right"></use>
+                  </svg>
+                </button>
+              </div>
+            </section>
+          </section>
+
+          <aside class="workstation-rail records-rail" aria-label="Clinical records and notes">
+            <section class="panel clinical-records-panel">
+              <header class="panel-header">
+                <h2 class="panel-title">Clinical Records</h2>
+              </header>
+
+              <div class="panel-body">
+                <nav class="record-tabs" aria-label="Clinical record sections" role="tablist">
+                  <button
+                    class="record-tab is-active"
+                    id="record-tab-hx"
+                    type="button"
+                    role="tab"
+                    aria-controls="records-list"
+                    aria-selected="true"
+                  >
+                    Hx
+                  </button>
+                  <button
+                    class="record-tab"
+                    id="record-tab-pe"
+                    type="button"
+                    role="tab"
+                    aria-controls="records-list"
+                    aria-selected="false"
+                  >
+                    PE
+                  </button>
+                  <button
+                    class="record-tab"
+                    id="record-tab-ddx"
+                    type="button"
+                    role="tab"
+                    aria-controls="records-list"
+                    aria-selected="false"
+                  >
+                    DDx
+                  </button>
+                  <button
+                    class="record-tab"
+                    id="record-tab-ix"
+                    type="button"
+                    role="tab"
+                    aria-controls="records-list"
+                    aria-selected="false"
+                  >
+                    Ix
+                  </button>
+                </nav>
+
+                <div
+                  class="records-list"
+                  id="records-list"
+                  role="tabpanel"
+                  aria-labelledby="record-tab-hx"
+                  aria-live="polite"
+                >
+                  <p id="record-notice">
+                    Your history record will appear here after you finish History Taking.
+                  </p>
+                  <dl id="history-record" hidden></dl>
+                  <dl id="exam-record" hidden></dl>
+                  <ol id="ddx-record" hidden></ol>
+                  <div id="ix-record" hidden></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel notepad-panel">
+              <header class="panel-header">
+                <h2 class="panel-title">Notepad</h2>
+                <span class="panel-meta" id="notes-status" role="status" aria-live="polite"></span>
+              </header>
+
+              <div class="panel-body">
+                <label class="sr-only" for="clinical-notes">Clinical notes</label>
+                <textarea class="input notepad-input" id="clinical-notes"></textarea>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </section>
+
+    <!-- Patient briefing -->
+    <dialog class="patient-dialog" id="patient-dialog">
+      <div class="panel">
+        <header class="panel-header">
+          <h2 class="panel-title" tabindex="-1" autofocus>Patient briefing</h2>
+          <span class="briefing-countdown" id="briefing-timer"> 00:15 </span>
+        </header>
+
+        <div class="panel-body">
+          <div class="patient-identity">
+            <h3>Mali K.</h3>
+            <p>Female, 42 years · OPD</p>
+            <p>H/N 0008714</p>
+          </div>
+
+          <hr />
+
+          <div class="patient-detail">
+            <span>Chief complaint</span>
+            <p>Epigastric pain for 1 day.</p>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="start-consultation">
+            Start consultation
+
+            <svg class="icon" aria-hidden="true">
+              <use href="./assets/icons.svg#arrow-right"></use>
+            </svg>
+          </button>
+        </div>
+
+        <div class="briefing-progress">
+          <div id="briefing-progress-bar"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Post-encounter screens -->
+    <section id="debrief" hidden>
+      <div class="debrief-content">
+        <header class="debrief-heading">
+          <p class="eyebrow">Encounter complete</p>
+          <h2 id="debrief-title" tabindex="-1">Case debrief</h2>
+        </header>
+
+        <section class="debrief-diagnoses" aria-label="Diagnosis comparison">
+          <article class="panel debrief-card">
+            <h3>Case diagnosis</h3>
+            <p class="debrief-diagnosis">Acute gastritis</p>
+          </article>
+          <article class="panel debrief-card">
+            <h3>Your diagnosis</h3>
+            <p class="debrief-diagnosis" id="debrief-answer">—</p>
+          </article>
+        </section>
+
+        <article class="panel debrief-summary">
+          <h3>Case summary</h3>
+          <p>
+            Mali K., a 42-year-old woman, presented to the OPD with epigastric pain that began the
+            previous night. Her recorded vital signs were stable: pulse 82/min, blood pressure
+            118/76 mmHg, respiratory rate 16/min, temperature 37.1 °C, and oxygen saturation 99%.
+          </p>
+          <p>
+            Acute gastritis is the reference diagnosis for this case. In practice, assess for alarm
+            features and alternative causes of epigastric pain, including peptic ulcer disease,
+            biliary disease, pancreatitis, and cardiac ischemia when clinically indicated. Let the
+            history, examination, and investigations guide the level of concern.
+          </p>
+        </article>
+
+        <article class="panel debrief-summary">
+          <h3>Follow-up and safety net</h3>
+          <p>
+            For a stable patient without alarm features, provide appropriate symptom management and
+            arrange follow-up if symptoms persist or recur. Advise urgent reassessment for worsening
+            or severe pain, vomiting blood, black stools, persistent vomiting, fainting, chest pain,
+            or inability to maintain hydration.
+          </p>
+        </article>
+
+        <div class="debrief-actions">
+          <p id="assessment-status" role="status"></p>
+          <button class="btn btn-primary" id="open-assessment" type="button" disabled>
+            <span>View assessment</span>
+            <svg class="icon" aria-hidden="true">
+              <use href="./assets/icons.svg#arrow-right"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <dialog class="panel ix-dialog" id="ix-dialog" aria-labelledby="ix-dialog-title">
+      <header class="panel-header">
+        <h2 class="panel-title" id="ix-dialog-title" tabindex="-1" autofocus>
+          Investigation results
+        </h2>
+      </header>
+      <div class="panel-body ix-result-area" id="ix-results"></div>
+      <form method="dialog" class="ix-dialog-actions">
+        <button class="btn btn-primary btn-block">
+          Continue to Diagnosis
+          <svg class="icon" aria-hidden="true">
+            <use href="./assets/icons.svg#arrow-right"></use>
+          </svg>
+        </button>
+      </form>
+    </dialog>
+    <dialog
+      class="panel stage-timeout-dialog"
+      id="stage-timeout-dialog"
+      aria-labelledby="stage-timeout-title"
+      aria-describedby="stage-timeout-message"
+    >
+      <header class="panel-header">
+        <h2 class="panel-title" id="stage-timeout-title" tabindex="-1">Time’s up</h2>
+      </header>
+      <div class="panel-body">
+        <p id="stage-timeout-message"></p>
+        <button class="btn btn-primary btn-block" id="stage-timeout-continue" type="button">
+          Continue
+          <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg>
+        </button>
+      </div>
+      <div class="stage-timeout-progress"><div id="stage-timeout-progress-bar"></div></div>
+    </dialog>
+  </body>
+</html>

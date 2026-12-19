@@ -1,0 +1,122 @@
+.assessment-page {
+  display: grid;
+  grid-template-rows: var(--header-height) minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.assessment-shell {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px max(20px, calc((100% - 1040px) / 2)) 88px;
+}
+
+.assessment-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 10px;
+}
+
+.assessment-eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; text-transform: uppercase; }
+.assessment-heading h2 { font-size: 28px; font-weight: 700; }
+
+.assessment-overview {
+  display: grid;
+  grid-template-columns: clamp(156px, 22%, 210px) minmax(0, 1fr) clamp(176px, 23%, 224px);
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.assessment-overview > .panel {
+  min-width: 0;
+  padding: 12px 16px;
+}
+
+.assessment-overview h3 {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.assessment-overview p {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.assessment-score-value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.assessment-score-value .assessment-score { font-size: 20px; font-variant-numeric: tabular-nums; }
+.assessment-score-track { flex: 1; max-width: 144px; height: 5px; overflow: hidden; border-radius: 5px; background: var(--divider); }
+.assessment-score-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); }
+
+.diagnosis-result-card,
+.assessment-patient-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 12px;
+}
+
+.diagnosis-result-card p,
+.assessment-patient-card p { margin-top: 4px; }
+#assessment-hn { font-variant-numeric: tabular-nums; }
+
+.assessment-feedback { margin-bottom: 22px; }
+.section-heading { margin-bottom: 12px; }
+.section-heading h2 { font-size: 19px; font-weight: 700; }
+
+.stage-feedback-list { display: flex; flex-direction: column; gap: 10px; }
+.stage-feedback-card { padding: 0 18px; }
+.stage-feedback-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; cursor: pointer; list-style: none; }
+.stage-feedback-top::-webkit-details-marker { display: none; }
+.stage-feedback-top > span:first-child { flex: 1; color: var(--text-primary); font-size: 15px; font-weight: 700; }
+.stage-feedback-top::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--text-muted);
+  border-bottom: 1px solid var(--text-muted);
+  transform: translateY(-2px) rotate(45deg);
+}
+.stage-feedback-card[open] .stage-feedback-top::after { transform: translateY(2px) rotate(225deg); }
+.stage-status { color: var(--accent-text); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.stage-status.is-skipped { color: var(--text-muted); }
+.stage-feedback-copy { color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
+.stage-evidence { margin-top: 11px; padding: 10px 0 14px; border-top: 1px solid var(--divider); }
+.stage-evidence-label { margin-bottom: 4px; color: var(--text-muted); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.stage-evidence-text { max-height: 92px; overflow: auto; color: var(--text-muted); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.stage-empty-evidence { color: var(--text-muted); font-size: 13px; font-style: italic; }
+
+.assessment-takeaway { display: flex; gap: 14px; padding: 19px; margin-bottom: 22px; }
+.assessment-takeaway > div:last-child { display: flex; flex-direction: column; gap: 5px; }
+.assessment-takeaway h2 { font-size: 16px; font-weight: 700; }
+.assessment-takeaway p:last-child { color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+
+.assessment-actions {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+}
+.assessment-empty { margin-top: 18px; color: var(--text-muted); font-size: 13px; }
+
+@media (max-width: 700px) {
+  .assessment-shell { padding: 14px 14px 84px; }
+  .assessment-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .assessment-overview { grid-template-columns: 1fr; }
+  .assessment-actions { right: 14px; bottom: 14px; }
+}

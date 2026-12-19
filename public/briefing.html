@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0b" />
+
+    <title>Before you begin · GI Clinical Simulator</title>
+
+    <!-- Preload fonts -->
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="./css/global.css" />
+    <script type="module" src="./js/focus.js"></script>
+    <link rel="stylesheet" href="./css/briefing.css" />
+  </head>
+
+  <body>
+    <!-- Global header -->
+    <header class="app-header">
+      <h1 class="app-name">GI Clinical Simulator</h1>
+    </header>
+
+    <main id="briefing">
+      <div class="briefing-content">
+        <a href="./home" class="back-link">
+          <svg class="icon" aria-hidden="true">
+            <use href="./assets/icons.svg#arrow-left"></use>
+          </svg>
+          Home
+        </a>
+
+        <div class="panel">
+          <header class="panel-header">
+            <h2 class="panel-title">Before you begin</h2>
+
+            <div class="briefing-time">
+              <svg class="icon" aria-hidden="true">
+                <use href="./assets/icons.svg#timer"></use>
+              </svg>
+              —— minutes
+            </div>
+          </header>
+
+          <div class="panel-body">
+            <h3>Assess one patient and make a diagnosis.</h3>
+
+            <p>
+              Complete the five stages in order. You can review earlier entries, but you cannot edit
+              them.
+            </p>
+
+            <dl class="briefing-stages">
+              <div>
+                <dt>History</dt>
+                <dd>Ask the patient about their symptoms.</dd>
+              </div>
+
+              <div>
+                <dt>Physical Exam</dt>
+                <dd>Describe each examination you want to perform.</dd>
+              </div>
+
+              <div>
+                <dt>DDx</dt>
+                <dd>Rank up to three possible diagnoses.</dd>
+              </div>
+
+              <div>
+                <dt>Investigations</dt>
+                <dd>Submit all tests together to receive your results.</dd>
+              </div>
+
+              <div>
+                <dt>Diagnosis</dt>
+                <dd>Enter your single most likely diagnosis.</dd>
+              </div>
+            </dl>
+
+            <p class="briefing-note">The timer starts when you select Begin encounter.</p>
+          </div>
+        </div>
+
+        <a href="./attempt.html" class="btn btn-primary btn-block">
+          Begin encounter
+
+          <svg class="icon" aria-hidden="true">
+            <use href="./assets/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

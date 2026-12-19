@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <title>Assessment · GI Clinical Simulator</title>
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="./css/global.css" />
+    <link rel="stylesheet" href="./css/assessment.css" />
+    <script type="module" src="./js/focus.js"></script>
+    <script type="module" src="./js/assessment.js"></script>
+  </head>
+  <body class="assessment-page">
+    <header class="app-header">
+      <h1 class="app-name">GI Clinical Simulator</h1>
+      <button
+        class="menu-button"
+        id="menu-trigger"
+        type="button"
+        popovertarget="case-menu"
+        aria-label="Encounter menu"
+      >
+        <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#menu"></use></svg>
+      </button>
+      <div class="dropdown case-menu" id="case-menu" popover aria-label="Encounter menu">
+        <button
+          class="dropdown-item"
+          type="button"
+          popovertarget="case-menu"
+          popovertargetaction="hide"
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="./assets/icons.svg#arrow-left"></use>
+          </svg>
+          Return to assessment
+          <kbd aria-hidden="true">Esc</kbd>
+        </button>
+        <hr />
+        <a class="dropdown-item" href="./home.html">Home</a>
+      </div>
+    </header>
+
+    <main class="assessment-shell">
+      <header class="assessment-heading">
+        <div>
+          <h2 id="assessment-title" tabindex="-1">Case assessment</h2>
+          <p class="panel-meta" id="assessment-review-date" hidden></p>
+        </div>
+      </header>
+
+      <section class="assessment-overview" aria-label="Assessment summary">
+        <article class="panel assessment-score-card">
+          <h3>Overall score</h3>
+          <div class="assessment-score-value">
+            <p class="assessment-score" id="assessment-score"></p>
+            <div class="assessment-score-track" aria-hidden="true"><span id="assessment-score-fill"></span></div>
+          </div>
+        </article>
+        <article class="panel diagnosis-result-card">
+          <div>
+            <h3>Final diagnosis</h3>
+            <p id="assessment-diagnosis">No diagnosis submitted</p>
+          </div>
+          <div>
+            <h3>Reference diagnosis</h3>
+            <p id="assessment-reference">Acute gastritis</p>
+          </div>
+        </article>
+        <article class="panel assessment-patient-card">
+          <div>
+            <h3>Patient</h3>
+            <p id="assessment-patient">Mali K.</p>
+          </div>
+          <div>
+            <h3>H/N</h3>
+            <p id="assessment-hn">0008714</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="assessment-feedback" aria-labelledby="stage-feedback-title">
+        <div class="section-heading">
+          <h2 id="stage-feedback-title">Stage feedback</h2>
+        </div>
+        <div id="stage-feedback-list" class="stage-feedback-list" aria-live="polite"></div>
+      </section>
+
+      <article class="panel assessment-takeaway">
+        <div>
+          <p class="assessment-eyebrow">Takeaway</p>
+          <h2>Build and test your working diagnosis</h2>
+          <p>
+            Use the symptom timeline, focused examination, and selected investigations together.
+            Keep important alternatives in view and explain which findings support or weaken each
+            one.
+          </p>
+        </div>
+      </article>
+
+      <footer class="assessment-actions">
+        <a class="btn btn-primary" href="./home.html"
+          >Finish review
+          <svg class="icon" aria-hidden="true">
+            <use href="./assets/icons.svg#arrow-right"></use>
+          </svg>
+        </a>
+      </footer>
+      <p class="assessment-empty" id="assessment-empty" hidden>
+        This assessment has no encounter data. Open it from the completed case debrief to review
+        your stage evidence.
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <title>Attempt review · GI Clinical Simulator</title>
+    <!-- Preload fonts -->
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="./css/global.css" />
+    <link rel="stylesheet" href="./css/assessment.css" />
+    <link rel="stylesheet" href="./css/account.css" />
+    <link rel="stylesheet" href="./css/performance.css" />
+    <script type="module" src="./js/home.js"></script>
+    <script type="module" src="./js/performance-review.js"></script>
+  </head>
+  <body class="performance-page">
+    <header class="app-header">
+      <!-- App identity -->
+      <h1 class="app-name">GI Clinical Simulator</h1>
+
+      <!-- Account -->
+      <details class="account">
+        <summary class="profile">
+          <svg class="icon" aria-hidden="true">
+            <use href="./assets/icons.svg#chevron-down"></use>
+          </svg>
+
+          <span>KANDIT KORNMATITSUK</span>
+          <span class="profile-avatar">K</span>
+        </summary>
+
+        <!-- Account dropdown -->
+        <div class="dropdown">
+          <div class="dropdown-info">
+            <strong>KANDIT KORNMATITSUK</strong>
+            <span>kandit.kor@student.mahidol.ac.th</span>
+          </div>
+
+          <hr />
+
+          <a class="dropdown-item" href="./home.html">
+            <svg class="icon" aria-hidden="true">
+              <use href="./assets/icons.svg#home"></use>
+            </svg>
+
+            Home
+          </a>
+
+          <hr />
+
+          <a class="dropdown-item" id="sign-out" href="./index.html">
+            <svg class="icon" aria-hidden="true">
+              <use href="./assets/icons.svg#logout"></use>
+            </svg>
+
+            Sign out
+          </a>
+        </div>
+      </details>
+    </header>
+
+    <main class="performance-main">
+      <a class="back-link" href="./performance.html">
+        <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-left"></use></svg>
+        My performance
+      </a>
+      <header class="performance-heading">
+        <div>
+          <h2 id="assessment-title" tabindex="-1">Case assessment</h2>
+          <p class="panel-meta" id="assessment-review-date" hidden></p>
+        </div>
+      </header>
+
+      <section class="assessment-overview" aria-label="Assessment summary">
+        <article class="panel assessment-score-card">
+          <h3>Overall score</h3>
+          <div class="assessment-score-value">
+            <p class="assessment-score" id="assessment-score"></p>
+            <div class="assessment-score-track" aria-hidden="true">
+              <span id="assessment-score-fill"></span>
+            </div>
+          </div>
+        </article>
+        <article class="panel diagnosis-result-card">
+          <div>
+            <h3>Final diagnosis</h3>
+            <p id="assessment-diagnosis">No diagnosis submitted</p>
+          </div>
+          <div>
+            <h3>Reference diagnosis</h3>
+            <p id="assessment-reference">Acute gastritis</p>
+          </div>
+        </article>
+        <article class="panel assessment-patient-card">
+          <div>
+            <h3>Patient</h3>
+            <p id="assessment-patient">Mali K.</p>
+          </div>
+          <div>
+            <h3>H/N</h3>
+            <p id="assessment-hn">0008714</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="assessment-feedback" aria-labelledby="stage-feedback-title">
+        <div class="section-heading">
+          <h2 id="stage-feedback-title">Stage feedback</h2>
+        </div>
+        <div id="stage-feedback-list" class="stage-feedback-list" aria-live="polite"></div>
+      </section>
+
+      <article class="panel assessment-takeaway">
+        <div>
+          <p class="assessment-eyebrow">Takeaway</p>
+          <h2>Build and test your working diagnosis</h2>
+          <p>
+            Use the symptom timeline, focused examination, and selected investigations together.
+            Keep important alternatives in view and explain which findings support or weaken each
+            one.
+          </p>
+        </div>
+      </article>
+
+      <p class="assessment-empty" id="assessment-empty" hidden>
+        This assessment has no encounter data. Open it from the completed case debrief to review
+        your stage evidence.
+      </p>
+    </main>
+    <footer class="app-footer"><span>SynapEd Lab</span></footer>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0b" />
+
+    <title>Home · GI Clinical Simulator</title>
+
+    <!-- Preload fonts -->
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="./css/global.css" />
+    <script type="module" src="./js/focus.js"></script>
+    <link rel="stylesheet" href="./css/account.css" />
+    <link rel="stylesheet" href="./css/home.css" />
+  </head>
+
+  <body>
+    <!-- Global header -->
+    <header class="app-header">
+      <!-- App identity -->
+      <h1 class="app-name">GI Clinical Simulator</h1>
+
+      <!-- Account -->
+      <details class="account">
+        <summary class="profile">
+          <svg class="icon" aria-hidden="true">
+            <use href="./assets/icons.svg#chevron-down"></use>
+          </svg>
+
+          <span>KANDIT KORNMATITSUK</span>
+          <span class="profile-avatar">K</span>
+        </summary>
+
+        <!-- Account dropdown -->
+        <div class="dropdown">
+          <div class="dropdown-info">
+            <strong>KANDIT KORNMATITSUK</strong>
+            <span>kandit.kor@student.mahidol.ac.th</span>
+          </div>
+
+          <hr />
+
+          <a class="dropdown-item" id="performance" href="./performance.html">
+            <svg class="icon" aria-hidden="true">
+              <use href="./assets/icons.svg#performance"></use>
+            </svg>
+
+            My performance
+          </a>
+
+          <hr />
+
+          <a class="dropdown-item" id="sign-out" href="./index.html">
+            <svg class="icon" aria-hidden="true">
+              <use href="./assets/icons.svg#logout"></use>
+            </svg>
+
+            Sign out
+          </a>
+        </div>
+      </details>
+    </header>
+
+    <!-- Homepage -->
+    <main class="home">
+      <div class="home-content">
+        <h2>Welcome back, Kandit</h2>
+
+        <nav class="home-actions" aria-label="Main navigation">
+          <a href="./briefing" class="btn btn-primary">
+            Begin Encounter
+            <svg class="icon" aria-hidden="true">
+              <use href="./assets/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </main>
+
+    <!-- Global footer -->
+    <footer class="app-footer">
+      <span>SynapEd Lab</span>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="./js/home.js"></script>
+  </body>
+</html>
